@@ -1,0 +1,41 @@
+kind: Ingress
+apiVersion: networking.k8s.io/v1
+metadata:
+  annotations:
+    # Standard timeout configurations for frontend
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "60"
+    nginx.ingress.kubernetes.io/proxy-connect-timeout: "30"
+    
+    # File size limits for frontend uploads
+    nginx.ingress.kubernetes.io/proxy-body-size: "10m"
+    nginx.ingress.kubernetes.io/client-max-body-size: "10m"
+    
+    # Caching for static assets
+    nginx.ingress.kubernetes.io/server-snippet: |
+      location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$ {
+        expires 1y;
+        add_header Cache-Control "public, immutable";
+      }
+      
+    # Rate limiting for frontend
+    nginx.ingress.kubernetes.io/rate-limit-window: "60s"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    
+  name: cloudai-frontend-ingress
+  namespace: maas-staging
+  labels:
+    app: cloudai-frontend
+spec:
+  ingressClassName: external
+  rules:
+    - host: cloudai.apps.ai-2.kvant.cloud
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: cloudai-frontend
+                port:
+                  number: 80

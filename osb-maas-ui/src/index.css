@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MaaS Platform Design System - Professional Cloud Platform Theme */
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 240 6% 97%;
+    --foreground: 240 8% 12%;
+
+    /* Cards and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 240 8% 12%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 8% 12%;
+
+    /* Primary brand - professional blue */
+    --primary: 217 91% 48%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 65%;
+
+    /* Secondary - subtle blue-gray */
+    --secondary: 240 5% 95%;
+    --secondary-foreground: 240 8% 12%;
+
+    /* Muted elements */
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 46%;
+
+    /* Accent - purple for highlights */
+    --accent: 262 72% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Status colors */
+    --success: 142 72% 29%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 217 91% 48%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-accent: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+    --gradient-surface: linear-gradient(135deg, hsl(var(--card)), hsl(var(--background)));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(var(--primary) / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(var(--primary) / 0.1), 0 2px 4px -1px hsl(var(--primary) / 0.06);
+    --shadow-lg: 0 10px 15px -3px hsl(var(--primary) / 0.1), 0 4px 6px -2px hsl(var(--primary) / 0.05);
+    --shadow-glow: 0 0 30px hsl(var(--primary-glow) / 0.3);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Base colors */
+    --background: 240 8% 6%;
+    --foreground: 240 6% 92%;
+
+    /* Cards and surfaces */
+    --card: 240 8% 8%;
+    --card-foreground: 240 6% 92%;
+
+    /* Popover */
+    --popover: 240 8% 8%;
+    --popover-foreground: 240 6% 92%;
+
+    /* Primary brand - professional blue */
+    --primary: 217 91% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 217 91% 75%;
+
+    /* Secondary - dark blue-gray */
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 240 6% 92%;
+
+    /* Muted elements */
+    --muted: 240 6% 10%;
+    --muted-foreground: 240 4% 58%;
+
+    /* Accent - purple for highlights */
+    --accent: 262 72% 75%;
+    --accent-foreground: 240 8% 6%;
+
+    /* Status colors */
+    --success: 142 72% 39%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 60%;
+    --warning-foreground: 0 0% 0%;
+    --destructive: 0 84% 70%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 240 6% 15%;
+    --input: 240 6% 15%;
+    --ring: 217 91% 58%;
+
+    --sidebar-background: 240 8% 6%;
+    --sidebar-foreground: 240 6% 92%;
+    --sidebar-primary: 217 91% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 6% 12%;
+    --sidebar-accent-foreground: 240 6% 92%;
+    --sidebar-border: 240 6% 15%;
+    --sidebar-ring: 217 91% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
